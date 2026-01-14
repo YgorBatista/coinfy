@@ -26,6 +26,20 @@ export const fetchConversion = async (moedaFrom:string, moedaTo:string, amount:n
 
 }
 
+export const getOneUnitValue = async (
+  moedaFrom: string,
+  moedaTo: string
+): Promise<number> => {
+  const response = await fetch(
+    `https://api.frankfurter.app/latest?amount=1&from=${moedaFrom}&to=${moedaTo}`
+  );
+
+  const data = await response.json();
+
+  return data.rates[moedaTo];
+};
+
+
 export const fetchHistoricalValues = async (moedaFrom:string, moedaTo:string, date:string[]) => {
     try{
         const response = await axios.get(historicalValuesUrl(moedaFrom, moedaTo, date));

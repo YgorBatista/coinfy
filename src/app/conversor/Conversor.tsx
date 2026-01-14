@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input';
 import { SelectMoedaFrom } from '@/components/select-moeda-from';
 import { SelectMoedaTo } from '@/components/select-moeda-to';
 import { fetchConversion } from '@/services/api';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 type Props = {
     moedaFrom: string;
@@ -81,18 +81,17 @@ export default function Conversor({ moedaFrom, setMoedaFromAction, moedaTo, setM
     }, [moedaFrom, moedaTo]);
 
     return (
-        <div className="w-full lg:flex gap-2 px-4">
-            <div className=" border rounded-xl flex flex-col gap-8 p-4 justify-center items-center mt-6  flex-1 ">
-                <div className="flex   justify-center items-center gap-2 w-full ">
-                    <h4 className="font-semibold text-2xl">Valor em </h4>
+        <div className="w-full lg:flex gap-2 px-4 ">
+            <div className=" border rounded-xl flex flex-col gap-8 p-4 justify-center items-center mt-6  flex-1 shadow-xl ">
+                <div className="flex   justify-center items-center ml-6 gap-2 w-full ">
                     <SelectMoedaFrom value={moedaFrom} onChangeAction={hadleChangeFrom} />
                 </div>
                 <div className="flex items-end justify-center  w-full h-16 ">
-                    <span className="mr-2 py-2 text-xs font-semibold">{moedaFrom}: </span>
+                    <span className=" py-2 w-10  text-xs font-semibold">{moedaFrom}: </span>
                     <Input
                         type="number"
                         placeholder="0,00"
-                        className="w-[350px] h-16 font-black  text-2xl "
+                        className="max-w-[90%] h-16 font-black  text-2xl "
                         value={valueFrom}
                         onFocus={() => setActiveInput('from')}
                         onChange={e => setValueFrom(e.target.value)}
@@ -101,9 +100,8 @@ export default function Conversor({ moedaFrom, setMoedaFromAction, moedaTo, setM
                 </div>
             </div>
 
-            <div className=" border rounded-xl flex flex-col gap-8  p-4 justify-center items-center mt-6  flex-1 ">
-                <div className="flex  justify-center items-center gap-2 w-full ">
-                    <h4 className="font-semibold text-2xl">Valor em </h4>
+            <div className=" border rounded-xl flex flex-col gap-8  p-4 justify-center items-center mt-6  flex-1 shadow-xl ">
+                <div className="flex  justify-center items-center ml-6 gap-2 w-full ">
                     <SelectMoedaTo value={moedaTo} onChangeAction={hadleChangeTo} />
                 </div>
                 <div className="flex items-end justify-center  w-full h-16">
@@ -111,7 +109,7 @@ export default function Conversor({ moedaFrom, setMoedaFromAction, moedaTo, setM
                     <Input
                         type="number"
                         placeholder="0,00"
-                        className="w-[350px] h-16 font-black text-2xl"
+                        className="max-w-[90%] h-16 font-black text-2xl"
                         value={valueTo}
                         onFocus={() => setActiveInput('to')}
                         onChange={e => setValueTo(e.target.value)}
