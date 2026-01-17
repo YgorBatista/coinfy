@@ -10,7 +10,7 @@ type SelectMoedaFromProps = {
 export function SelectMoedaFrom({ value, onChangeAction }: SelectMoedaFromProps) {
     return (
         <Select value={value} onValueChange={onChangeAction}>
-            <SelectTrigger className="-ml-6 w-[100%]font-bold text-xl">
+            <SelectTrigger className="-ml-6 w-[100%] font-bold text-xl">
                 <SelectValue placeholder="" />
             </SelectTrigger>
             <SelectContent>

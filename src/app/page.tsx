@@ -41,7 +41,7 @@ export default function Home() {
                 <Conversor moedaFrom={moedaFrom} setMoedaFromAction={setMoedaFrom} moedaTo={moedaTo} setMoedaToAction={setMoedaTo} />
 
                 {/* valor da moeda  */}
-                <div className="my-8">
+                <div className="my-12">
                     <h2 className="text-xl font-bold mb-2 ">
                         Valor da moeda de {moedaFrom} para {moedaTo}
                     </h2>
