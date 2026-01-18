@@ -1,4 +1,4 @@
-import { SelectMoedaFrom } from '@/components/select-moeda-from';
+import { SelectMoedaFrom } from '@/components/selectMoeda/select-moeda-from';
 import { Input } from '@/components/ui/input';
 import { Moedas } from '@/types/Moedas';
 import { useState } from 'react';

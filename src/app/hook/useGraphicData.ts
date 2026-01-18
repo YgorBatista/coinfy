@@ -2,11 +2,12 @@ import axios from "axios";
 import { useEffect, useState } from "react"
 
 const isWeekDay = (date: Date) => {
+    // tirar o sab e o dom 
     const day = date.getDay();
     return day !== 0 && day !== 6;
 };
 
-
+// type para a resposta da api 
 type ExchangeRatesResponse = {
     rates: {
         [date: string]: {
@@ -23,6 +24,7 @@ export function useGraphicData(from: string, to: string) {
     const [exchangeRates, setExchangeRates] = useState<{ date: string; value: number }[] | null>(null);
 
     useEffect(() => {
+        // cancelamento da requisicao para evitar bugs de memoria se o componente for desmontado antes da requisicao terminar
         let cancelled = false;
         const fetchData = async () => {
             if (!from || !to) return;
@@ -34,8 +36,8 @@ export function useGraphicData(from: string, to: string) {
                 const today = new Date();
                 let i = 0;
 
-                // collect last 5 week days (may iterate up to 14 days to cover weekends)
-                while (dates.length < 5 && i < 14) {
+                // o while funciona da seguinte forma: enquanto o array dates tiver menos de 5 elementos, ele continua adicionando datas validas (dias uteis) ao array
+                while (dates.length < 5 && i < 14 ) {
                     const pastDate = new Date(today);
                     pastDate.setDate(today.getDate() - i);
                     if (isWeekDay(pastDate)) {
@@ -57,6 +59,7 @@ export function useGraphicData(from: string, to: string) {
 
                 const res = await axios.get<ExchangeRatesResponse>(url);
 
+                // se os dados sao validos retorna os dados formatados  
                 if (res.data && res.data.rates) {
                     const formattedData = dates
                         .map(date => {
@@ -65,7 +68,7 @@ export function useGraphicData(from: string, to: string) {
                             return value !== undefined ? { date, value } : null;
                         })
                         .filter((v): v is { date: string; value: number } => v !== null)
-                        .reverse(); // reverse to have chronological order from oldest -> newest
+                        .reverse(); // ordenar do mais antigo para o mais recente
 
                     if (!cancelled) setExchangeRates(formattedData);
                 } else {

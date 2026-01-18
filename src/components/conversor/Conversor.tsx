@@ -1,8 +1,8 @@
 'use client';
 
 import { Input } from '@/components/ui/input';
-import { SelectMoedaFrom } from '@/components/select-moeda-from';
-import { SelectMoedaTo } from '@/components/select-moeda-to';
+import { SelectMoedaFrom } from '@/components/selectMoeda/select-moeda-from';
+import { SelectMoedaTo } from '@/components/selectMoeda/select-moeda-to';
 import { fetchConversion } from '@/services/api';
 import { useEffect, useState } from 'react';
 
@@ -81,7 +81,7 @@ export default function Conversor({ moedaFrom, setMoedaFromAction, moedaTo, setM
     }, [moedaFrom, moedaTo]);
 
     return (
-        <div className="w-full lg:flex gap-2 px-4 ">
+        <div className="w-full lg:flex gap-2 px-4  ">
             <div className=" border rounded-xl flex flex-col gap-8 p-4 justify-center items-center mt-6  flex-1 shadow-xl ">
                 <div className="flex   justify-center items-center ml-6 gap-2 w-full ">
                     <SelectMoedaFrom value={moedaFrom} onChangeAction={hadleChangeFrom} />

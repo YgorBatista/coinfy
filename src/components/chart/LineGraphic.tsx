@@ -5,7 +5,7 @@ import { CartesianGrid, Line, LineChart, ResponsiveContainer, XAxis, YAxis } fro
 
 import { Card, CardContent } from '@/components/ui/card';
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
-import { useGraphicData } from '@/app/hook/GraphicData';
+import { useGraphicData } from '@/app/hook/useGraphicData';
 
 export const description = 'A line chart with custom dots';
 
@@ -15,7 +15,7 @@ type Props = {
 };
 
 export function LineGraphic({ moedaFrom = 'BRL', moedaTo = 'USD' }: Props) {
-    const { data, loading } = useGraphicData(moedaFrom, moedaTo);
+    const { data } = useGraphicData(moedaFrom, moedaTo);
 
     const chartData =
         data && data.length
@@ -58,11 +58,11 @@ export function LineGraphic({ moedaFrom = 'BRL', moedaTo = 'USD' }: Props) {
     } satisfies ChartConfig;
 
     return (
-        <Card className="flex flex-col border-none   ">
+        <Card className="flex flex-col border-none">
             <CardContent>
-                <ResponsiveContainer width="100%" height={220}>
-                    <ChartContainer className="min-h-full   rounded-2xl " config={chartConfig}>
-                        <LineChart accessibilityLayer data={chartData} className="mt-4 -ml-6">
+                <ResponsiveContainer width="100%" height={280}>
+                    <ChartContainer className="min-h-full mt-8 -ml-4  p-1    rounded-2xl " config={chartConfig}>
+                        <LineChart accessibilityLayer data={chartData}>
                             <CartesianGrid vertical={false} />
                             <XAxis
                                 dataKey="date"
