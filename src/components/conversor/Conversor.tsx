@@ -82,7 +82,7 @@ export default function Conversor({ moedaFrom, setMoedaFromAction, moedaTo, setM
 
     return (
         <div className="w-full lg:flex gap-2 px-4  ">
-            <div className=" border rounded-xl flex flex-col gap-8 p-4 justify-center items-center mt-6  flex-1 shadow-xl ">
+            <div className=" border rounded-xl flex flex-col gap-8 p-4 justify-center items-center mt-6  flex-1 shadow-xl dark:shadow-neutral-800/30 ">
                 <div className="flex   justify-center items-center ml-6 gap-2 w-full ">
                     <SelectMoedaFrom value={moedaFrom} onChangeAction={hadleChangeFrom} />
                 </div>
@@ -100,7 +100,7 @@ export default function Conversor({ moedaFrom, setMoedaFromAction, moedaTo, setM
                 </div>
             </div>
 
-            <div className=" border rounded-xl flex flex-col gap-8  p-4 justify-center items-center mt-6  flex-1 shadow-xl ">
+            <div className=" border rounded-xl flex flex-col gap-8  p-4 justify-center items-center mt-6  flex-1 shadow-xl dark:shadow-neutral-800/30">
                 <div className="flex  justify-center items-center ml-6 gap-2 w-full ">
                     <SelectMoedaTo value={moedaTo} onChangeAction={hadleChangeTo} />
                 </div>

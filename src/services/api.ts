@@ -34,4 +34,16 @@ export const getOneUnitValue = async (
 
   return data.rates[moedaTo];
 };
+export const getOneUnitValueInverse = async (
+  moedaFrom: string,
+  moedaTo: string
+): Promise<number> => {
+  const response = await fetch(
+    `https://api.frankfurter.app/latest?amount=1&from=${moedaFrom}&to=${moedaTo}`
+  );
+
+  const data = await response.json();
+
+  return data.rates[moedaTo];
+};
 

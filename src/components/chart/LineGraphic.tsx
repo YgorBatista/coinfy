@@ -58,10 +58,10 @@ export function LineGraphic({ moedaFrom = 'BRL', moedaTo = 'USD' }: Props) {
     } satisfies ChartConfig;
 
     return (
-        <Card className="flex flex-col border-none">
+        <Card className="flex  flex-col border-none">
             <CardContent>
-                <ResponsiveContainer width="100%" height={280}>
-                    <ChartContainer className="min-h-full mt-8 -ml-4  p-1    rounded-2xl " config={chartConfig}>
+                <ResponsiveContainer width="106%" height={200}>
+                    <ChartContainer className="min-h-full mt-8 -ml-8 rounded-2xl " config={chartConfig}>
                         <LineChart accessibilityLayer data={chartData}>
                             <CartesianGrid vertical={false} />
                             <XAxis

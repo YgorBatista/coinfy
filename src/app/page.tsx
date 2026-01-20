@@ -3,10 +3,8 @@
 import Conversor from '../components/conversor/Conversor';
 import { useState } from 'react';
 import { useGraphicData } from './hook/useGraphicData';
-
 import { Footer } from '@/components/bases/Footer';
 import { Header } from '@/components/bases/Header';
-
 import { MoedaValue } from '@/components/moedaValue/MoedaValue';
 import { GraphicArea } from '@/components/graphicArea/GraphicArea';
 import { MoedaInfo } from '@/components/moedaInfo/MoedaInfo';
@@ -17,7 +15,7 @@ export default function Home() {
     const { data } = useGraphicData(moedaFrom, moedaTo);
 
     return (
-        <div className="flex flex-col justify-between transition-all duration-700 items-center justify-items-center min-h-screen   font-[family-name:var(--font-geist-sans)]  mx-auto">
+        <div className="flex flex-col justify-between transition-all duration-700 items-center justify-items-center min-h-screen font-[family-name:var(--font-geist-sans)]  mx-auto">
             <Header />
 
             <div className="container transition-all duration-700  flex-1 w-full flex flex-col items-center justify-between text-center ">
@@ -27,18 +25,18 @@ export default function Home() {
                 </div>
                 <Conversor moedaFrom={moedaFrom} setMoedaFromAction={setMoedaFrom} moedaTo={moedaTo} setMoedaToAction={setMoedaTo} />
                 {/* valor da moeda */}
-                <div>
+                <div className="w-full">
                     <MoedaValue moedaTo={moedaTo} moedaFrom={moedaFrom} />
                 </div>
                 {/* graficos  */}
-                <div className="w-full">
+                <div className="w-full px-4">
                     <GraphicArea moedaFrom={moedaFrom} moedaTo={moedaTo} />
                 </div>
                 {/* informacao da moeda */}
-                <div className="w-full ">
+                <div className="w-full my-12 md:my-4 ">
                     <MoedaInfo data={data} />
                 </div>
-                <div className="text-gray-400 dark:text-gray-600 text-xs lg:text-sm my-2 ">fonte das informações: frankfurtherAPI </div>
+                <div className="text-gray-400 dark:text-gray-600 text-xs lg:text-sm my-2 ">fonte: frankfurtherAPI </div>
             </div>
 
             <Footer />

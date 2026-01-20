@@ -16,18 +16,12 @@ export const GraphicArea = ({ moedaFrom, moedaTo }: LineAreaProps) => {
     return (
         <div className="w-full flex flex-col items-center justify-center  ">
             <div className="my-10">
-                <h1 className="text-2xl font-bold text-center ">Valores registrados nos últimos 5 dias.</h1>
+                <h1 className="text-xl md:text-2xl font-bold text-center ">Valores registrados nos últimos 5 dias.</h1>
                 <h2 className="text-sm  text-gray-700  dark:text-gray-300">Histórico de variação</h2>
             </div>
 
-            <div className="gap-8  lg:flex items-center justify-evenly w-full">
-                <div className=" lg:border  rounded-xl max-w-[800px] flex-1 shadow-xl ">
-                    <LineGraphic moedaFrom={moedaFrom} moedaTo={moedaTo} />
-                </div>
-                <div className=" lg:w-72 h-[243px] py-5 lg:border rounded-xl lg:shadow-xl  flex flex-col items-center justify-evenly">
-                    <p>Média da moeda:</p>
-                    <p className="text-6xl font-semibold">{average !== null ? <CountUp end={average} decimals={2} duration={2} separator="." decimal="," /> : '—'}</p>
-                </div>
+            <div className="gap-8  lg:flex items-center justify-evenly w-full  lg:border  rounded-xl max-w-[800px] flex-1 shadow-xl dark:shadow-neutral-800/30 dark:border">
+                <LineGraphic moedaFrom={moedaFrom} moedaTo={moedaTo} />
             </div>
         </div>
     );
