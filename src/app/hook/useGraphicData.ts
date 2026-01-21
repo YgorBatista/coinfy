@@ -70,7 +70,9 @@ export function useGraphicData(from: string, to: string) {
                         .filter((v): v is { date: string; value: number } => v !== null)
                         .reverse(); // ordenar do mais antigo para o mais recente
 
-                    if (!cancelled) setExchangeRates(formattedData);
+                    if (!cancelled) {
+                        setTimeout(() => setExchangeRates(formattedData), 500);
+                    }
                 } else {
                     setError('Os dados retornados não são válidos.');
                 }
