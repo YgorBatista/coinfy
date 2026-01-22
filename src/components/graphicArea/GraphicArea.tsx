@@ -1,13 +1,12 @@
 import { LineGraphic } from '@/components/chart/LineGraphic';
 import { useGraphicData } from '@/app/hook/useGraphicData';
-import CountUp from 'react-countup';
 
 type LineAreaProps = {
     moedaFrom: string;
     moedaTo: string;
 };
 export const GraphicArea = ({ moedaFrom, moedaTo }: LineAreaProps) => {
-    const { data } = useGraphicData(moedaFrom, moedaTo);
+    const { data, error, loading } = useGraphicData(moedaFrom, moedaTo);
     const rates = data && data.length ? data.map(d => d.value) : [];
 
     // a media dos valores utilizando o reduce onde ele soma todos os valores e divide pela quantidade de valores
@@ -21,7 +20,7 @@ export const GraphicArea = ({ moedaFrom, moedaTo }: LineAreaProps) => {
             </div>
 
             <div className="gap-8  lg:flex items-center justify-evenly w-full  lg:border  rounded-xl max-w-[800px] flex-1 shadow-xl dark:shadow-neutral-800/30 dark:border">
-                <LineGraphic moedaFrom={moedaFrom} moedaTo={moedaTo} />
+                <LineGraphic data={data} moedaFrom={moedaFrom} moedaTo={moedaTo} />
             </div>
         </div>
     );

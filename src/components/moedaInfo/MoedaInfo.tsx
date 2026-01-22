@@ -11,7 +11,7 @@ export const MoedaInfo = ({ data }: MoedaInfoProps) => {
 
     return (
         <div className=" w-full h-56 flex flex-col items-center justify-evenly  ">
-            <h4 className="font-semibold text-2xl">Desempenho da moeda:</h4>
+            <h4 className="font-semibold text-2xl">Variação acumulada:</h4>
             <span className={`text-5xl   font-semibold ${performance !== null ? (performance >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400') : 'text-gray-400'}`}>
                 {performance !== null ? <CountUp end={performance} decimals={2} duration={1} prefix={performance >= 0 ? '+' : ''} suffix="%" decimal="," separator="." /> : '—'}
             </span>

@@ -23,19 +23,26 @@ export default function Home() {
                     <h1 className="text-2xl mt-2 font-bold text-center">Conversor de moedas </h1>
                     <h2 className="text-sm px-4 mt-2 text-gray-700 dark:text-gray-300"> Veja quanto um valor representa em outras moedas usando taxas atualizadas.</h2>
                 </div>
+
+                {/* conversor de moedas */}
+
                 <Conversor moedaFrom={moedaFrom} setMoedaFromAction={setMoedaFrom} moedaTo={moedaTo} setMoedaToAction={setMoedaTo} />
+
                 {/* valor da moeda */}
                 <div className="w-full">
                     <MoedaValue moedaTo={moedaTo} moedaFrom={moedaFrom} />
                 </div>
+
                 {/* graficos  */}
                 <div className="w-full px-4">
                     <GraphicArea moedaFrom={moedaFrom} moedaTo={moedaTo} />
                 </div>
+
                 {/* informacao da moeda */}
                 <div className="w-full my-12 md:my-4 ">
                     <MoedaInfo data={data} />
                 </div>
+
                 <div className="text-gray-400 dark:text-gray-600 text-xs lg:text-sm my-2 ">fonte: frankfurtherAPI </div>
             </div>
 

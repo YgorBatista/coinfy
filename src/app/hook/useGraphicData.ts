@@ -67,12 +67,10 @@ export function useGraphicData(from: string, to: string) {
                             const value = dayRates ? dayRates[to] : undefined;
                             return value !== undefined ? { date, value } : null;
                         })
-                        .filter((v): v is { date: string; value: number } => v !== null)
+                        .filter((values): values is { date: string; value: number } => values !== null)
                         .reverse(); // ordenar do mais antigo para o mais recente
 
-                    if (!cancelled) {
-                        setTimeout(() => setExchangeRates(formattedData), 500);
-                    }
+                    if (!cancelled) setExchangeRates(formattedData);
                 } else {
                     setError('Os dados retornados não são válidos.');
                 }
