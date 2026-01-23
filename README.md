@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# **Coinfy**
 
-## Getting Started
+Coinfy é uma aplicação web para **visualização e acompanhamento de moedas**, mostrando dados de cotações, variações percentuais e gráficos de forma simples, para melhor entendimento do usuário.
 
-First, run the development server:
+## 🧠 Motivação
+
+Coinfy é um projeto de estudo desenvolvido com o objetivo de praticar conceitos de front-end, como consumo de APIs, componentização e visualização de dados:
+
+### Objetivo do projeto
+
+Este projeto foi criado com o intuito de:
+
+1.  Praticar React e Next.js
+2.  Aprender a consumir dados de uma API externa
+3.  Trabalhar com gráficos no front-end
+4.  Organizar melhor a estrutura do código
+
+## 📌 Pré-requisitos
+
+Para rodar o projeto localmente, é necessário ter instalado:
+
+- **Node.js** (versão 18 ou superior)
+- **npm** (gerenciador de pacotes que já vem com o Node)
+- Um navegador web atualizado
+
+## ▶️ Como rodar o projeto
+
+1. Clone o repositório:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/seu-usuario/coinfy.git
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. No terminal, entre na pasta:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+cd coinfy
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Instale as dependências:
 
-## Learn More
+```
+npm install ou npm i
+```
 
-To learn more about Next.js, take a look at the following resources:
+4. Inicie o projeto:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+5. Copie a URL para o seu navegador:
 
-## Deploy on Vercel
+```
+http://localhost:3000
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🚀 Funcionalidades
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Visualização da cotação atual de moedas
+- Exibição da variação percentual dos últimos dias
+- Gráficos interativos para acompanhar a evolução da moeda
+- Atualização de dados a partir de uma API externa
+- Interface responsiva e focada em legibilidade
+
+## 📚 Aprendizados
+
+Durante o desenvolvimento deste projeto, foi possível praticar:
+
+- Consumo de APIs no front-end
+- Uso de gráficos para visualização de dados
+- Organização de componentes e hooks
+
+## 🧩 Tecnologias utilizadas
+
+- React
+- Next.js
+- TypeScript
+- Tailwind CSS
+- Recharts
+- Axios
